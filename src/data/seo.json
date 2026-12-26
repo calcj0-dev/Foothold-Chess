@@ -1,0 +1,41 @@
+{
+ "note": "検索とシェアのための文言（D12）。避ける言葉は使わない（banned_words.json でテスト）。「マスで動きが決まるのはこれが最初」のような宣伝はしない。本番は / が日本語、/en/ が英語",
+ "baseUrl": "https://foothold-chess.vercel.app",
+ "baseUrlProvisional": true,
+ "ogImage": "/og.png",
+ "pages": {
+  "ja": {
+   "path": "/", "htmlLang": "ja", "ogLocale": "ja_JP",
+   "title": "足もと将棋｜マスの絵で動きが決まる、毎日変わる盤のミニ将棋（無料・CPU対戦）",
+   "description": "駒の動き方は、いま立っているマスの絵で決まる小さな将棋。盤の絵は毎日変わります。5×5と7×7、CPU対戦（3段階）も1台のスマホで向かい合う2人対戦もOK。無料・登録不要。",
+   "targetWords": ["ミニ将棋 無料", "毎日 パズル ボードゲーム", "変わった将棋", "将棋 簡単", "足もと将棋"],
+   "intro": {"h": "どんなゲーム？", "p": ["王とふつうの駒を動かす小さな将棋。ただし、駒そのものに動き方はありません。", "駒は、いま立っているマスの絵（直進1・斜め1・直進2・桂馬）のとおりに動きます。動いた先のマスの絵が、次の動き方になります。", "盤の絵は毎日変わるので、毎日ちがう勝負になります。"]},
+   "rulesH": "遊び方",
+   "rules": ["5×5なら王1個とふつうの駒4個ずつ、7×7なら駒6個ずつで遊びます。どの駒も、王も、同じきまりで動きます。", "自分の番に駒を1つ選び、その駒が立っているマスの絵のとおりに動かします。前後左右どの向きにも動けます。", "絵は4つ：直進1（たて・横に1マス）、斜め1（斜めに1マス）、直進2（たて・横にちょうど2マス。間の駒はとびこせる）、桂馬（たて2＋横1かたて1＋横2。間の駒はとびこせる）。盤の絵は対局中は変わりません。", "相手の駒があるマスに動くと取れます。取った駒は使えません。", "相手の王を取れば勝ち。自分の王が相手側の一番奥の段に着き、次の相手の番で取られなければ、それでも勝ちです。同じ局面が3回出たら引き分けです。"],
+   "faqH": "よくある質問",
+   "faq": [
+    {"q": "無料で遊べますか？", "a": "はい、無料です。登録もダウンロードもいりません。"},
+    {"q": "盤はいつ変わりますか？", "a": "日本時間の0時に、5×5と7×7の盤がそれぞれ新しくなります。その日の盤なら何回でも遊べます。"},
+    {"q": "将棋を知らなくても遊べますか？", "a": "はい。駒の動き方を覚える必要はありません。駒が立っているマスの絵を見れば、どう動けるかが分かります。"},
+    {"q": "何人で遊べますか？", "a": "2人用です。1人なら CPU（やさしい・ふつう・つよい）と、2人なら1台のスマホやタブレットを机に置いて向かい合って遊べます。"}
+   ]
+  },
+  "en": {
+   "path": "/en/", "htmlLang": "en", "ogLocale": "en_US",
+   "title": "Foothold Chess – Mini Chess Where the Square Decides the Move (Daily Board, Free)",
+   "description": "A tiny chess-like game where each piece moves the way its square says. A new board every day, 5×5 or 7×7. Play the computer or a friend on one device. Free, no sign-up.",
+   "targetWords": ["daily board game", "chess variant online", "mini chess", "Foothold Chess"],
+   "intro": {"h": "What is it?", "p": ["A tiny chess-like game with kings and plain pieces – but the pieces have no moves of their own.", "Each piece moves the way the picture on its square says (Straight 1, Diagonal 1, Straight 2 or Knight). Land on a new square and that becomes your next move.", "The board changes every day, so every day is a new puzzle."]},
+   "rulesH": "How to play",
+   "rules": ["Each side has a king and four pieces on 5×5, or six pieces on 7×7. Every piece, including the king, follows the same rule.", "On your turn, pick one piece and move it the way the picture on its square says, in any direction.", "Four pictures: Straight 1 (one square up, down, left or right), Diagonal 1, Straight 2 (exactly two squares straight, jumping over pieces) and Knight (an L of 2+1, jumping over pieces). The board never changes during a game.", "Move onto an opponent's piece to capture it. Captured pieces are out of the game.", "Capture the enemy king to win – or get your king to the far row and survive your opponent's next turn. The same position three times is a draw."],
+   "faqH": "FAQ",
+   "faq": [
+    {"q": "Is it free?", "a": "Yes. No sign-up, no download."},
+    {"q": "When does the board change?", "a": "At midnight Japan time, both the 5×5 and 7×7 boards change. Play today's board as often as you like."},
+    {"q": "Do I need to know chess or shogi?", "a": "No. You don't need to remember any piece moves – just look at the picture under the piece."},
+    {"q": "How many players?", "a": "Two. Play the computer (easy, normal, strong) or put one phone or tablet on the table and face a friend."}
+   ]
+  }
+ },
+ "structuredData": {"@type": "VideoGame", "genre": ["Board game", "Strategy", "Puzzle"], "gamePlatform": ["Web browser"], "playMode": ["SinglePlayer", "MultiPlayer"], "numberOfPlayers": {"minValue": 1, "maxValue": 2}, "offers": {"price": 0, "priceCurrency": "JPY"}, "author": {"name": "Ted App Lab", "url": "https://app-lab-rust.vercel.app"}}
+}

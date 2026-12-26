@@ -1,0 +1,26 @@
+{
+  "note": "版は package.json だけに書く。boards の並びは先手（最初が王）。後手は点対称。maxPly は仮（K）。daily.epoch は「今日の盤 No.1」の日（日本時間）",
+  "boards": {
+    "5": { "layout": ["c1", "b1", "d1", "a2", "e2"], "maxPly": 200, "kingWeight": 0 },
+    "7": { "layout": ["d1", "b1", "c1", "e1", "f1", "a2", "g2"], "maxPly": 300, "kingWeight": 10 }
+  },
+  "tiles": [
+    { "id": 0, "key": "straight1", "bg": "#dbe9fb", "color": "#2a7fd6", "name": { "ja": "直進1", "en": "Straight 1" }, "desc": { "ja": "たて・横に1マス", "en": "1 square straight" } },
+    { "id": 1, "key": "diagonal1", "bg": "#d8f0e6", "color": "#1d9e75", "name": { "ja": "斜め1", "en": "Diagonal 1" }, "desc": { "ja": "斜めに1マス", "en": "1 square diagonally" } },
+    { "id": 2, "key": "straight2", "bg": "#fbe6d2", "color": "#d97b29", "name": { "ja": "直進2", "en": "Straight 2" }, "desc": { "ja": "たて・横にちょうど2マス（とびこせる）", "en": "exactly 2 squares straight (jumps)" } },
+    { "id": 3, "key": "knight", "bg": "#ebe1f8", "color": "#8b5cd6", "name": { "ja": "桂馬", "en": "Knight" }, "desc": { "ja": "たて2＋横1かたて1＋横2（とびこせる）", "en": "L-shape: 2+1 (jumps)" } }
+  ],
+  "sides": [
+    { "color": "#d6453d", "name": { "ja": "先手", "en": "First" } },
+    { "color": "#2b4c7e", "name": { "ja": "後手", "en": "Second" } }
+  ],
+  "cpu": {
+    "easy": { "depth": 1, "randomRate": 0.3333 },
+    "normal": { "depth": 3 },
+    "strong": { "maxDepth": 6, "timeLimitMs": 1500 }
+  },
+  "cpuDelayMs": 400,
+  "daily": { "epoch": "2026-12-26" },
+  "share": { "hashtag": { "ja": "#足もと将棋", "en": "" } },
+  "portal": "https://app-lab-rust.vercel.app/?utm_source=foothold-chess&utm_medium=referral&utm_campaign={title|result}"
+}
