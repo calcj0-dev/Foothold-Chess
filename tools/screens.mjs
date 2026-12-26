@@ -44,7 +44,8 @@ const PLAY = (stopAt) => `(async () => {
   r.end = 'timeout'; return r;
 })()`;
 
-const srv = await serveDist(fileURLToPath(new URL('../dist/', import.meta.url)), 4795);
+// 環境変数 BASE_URL があれば、dist の代わりに公開した URL で遊ぶ
+const srv = process.env.BASE_URL ? { url: process.env.BASE_URL, close() {} } : await serveDist(fileURLToPath(new URL('../dist/', import.meta.url)), 4795);
 let fail = 0;
 async function runner(port) {
   const page = await launch(port);

@@ -2,7 +2,7 @@
 
 駒の動き方が、いま立っているマスの絵で決まる小さな将棋。盤は毎日変わる。5×5 と 7×7 の「今日の盤」で、CPU 対戦（3段階）と、1台で向かい合う2人対戦ができるブラウザゲーム。
 
-- 日本語：`/`　英語：`/en/`
+- 日本語：https://foothold-chess.vercel.app/　英語：https://foothold-chess.vercel.app/en/
 - まとめサイト：https://app-lab-rust.vercel.app
 
 ## 開発
@@ -13,6 +13,7 @@ npm run dev        # 手元で動かす
 npm test           # ルール・照合・今日の盤・自動対戦・data・SEO・使ってはいけない言葉
 npm run build      # dist/ に日英2ページを作る
 node tools/screens.mjs [写真のフォルダ]   # 画面のテスト（ビルドのあと。最後まで遊ぶ）
+BASE_URL=https://foothold-chess.vercel.app node tools/screens.mjs 写真のフォルダ 390-   # 公開した URL で同じテスト（Git Bash）
 node tools/og/build.mjs                  # og.png とアイコンを作り直す
 node sim/strength.js 100 5               # CPU の強さの自動対戦（局数、盤の大きさ）
 python sim/make_fixtures.py              # 照合の答えを作り直す（sim/rules.py や盤のデータを直したとき）
