@@ -53,6 +53,8 @@ export function headHtml(loc: Locale, version: string, d = loadSeoData()): strin
   return [
     `<title>${esc(pg.title)}</title>`,
     m('name', 'description', pg.description),
+    // Google Search Console の持ち主確認。登録したあとも消さない（消すと確認が外れる）
+    m('name', 'google-site-verification', seo.googleSiteVerification),
     `<link rel="canonical" href="${esc(url(loc))}">`,
     `<link rel="alternate" hreflang="ja" href="${esc(url('ja'))}">`,
     `<link rel="alternate" hreflang="en" href="${esc(url('en'))}">`,
