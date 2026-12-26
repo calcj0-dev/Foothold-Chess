@@ -36,6 +36,10 @@ describe.each(['ja', 'en'] as const)('%s のページ', (loc) => {
     expect(html).toContain(`<link rel="alternate" hreflang="en" href="${url('en')}">`);
     expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${url('en')}">`);
   });
+  it('もう一方の言語へのリンクが最初の HTML にある', () => {
+    const [other, label] = loc === 'ja' ? (['en', 'English'] as const) : (['ja', '日本語'] as const);
+    expect(html.slice(html.indexOf('<body>'))).toContain(`href="${seo.pages[other].path}" hreflang="${other}" lang="${other}">${label}</a>`);
+  });
   it('OGP', () => {
     expect(html).toContain(`<meta property="og:url" content="${url(loc)}">`);
     expect(html).toContain(`<meta property="og:image" content="${seo.baseUrl}/og.png">`);

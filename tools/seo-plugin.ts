@@ -81,8 +81,11 @@ export function headHtml(loc: Locale, version: string, d = loadSeoData()): strin
 export function staticBody(loc: Locale, d = loadSeoData()): string {
   const { seo, msgs } = d;
   const m = msgs[loc];
+  const other: Locale = loc === 'ja' ? 'en' : 'ja';
   return (
-    `<div id="app"><main class="screen title-screen"><h1>${esc(m.title)}</h1><p class="lead">${esc(m.lead)}</p>` +
+    // もう一方の言語へのリンク（画面が動き出したら、main.ts の同じボタンに置き換わる）
+    `<div id="app"><header class="top"><span></span><span class="top-r"><a class="pill" href="${esc(seo.pages[other].path)}" hreflang="${other}" lang="${other}">${esc(m.langLink)}</a></span></header>` +
+    `<main class="screen title-screen"><h1>${esc(m.title)}</h1><p class="lead">${esc(m.lead)}</p>` +
     aboutHtml(seo.pages[loc]) +
     `</main></div>`
   );
