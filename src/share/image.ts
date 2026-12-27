@@ -1,5 +1,5 @@
-// シェア画像 1200×630（D10）：左に名前・今日の盤・結果・勝ち方・手数・URL、右に最後の盤面
-import type { Daily } from '../core/daily';
+// シェア画像 1200×630（D10）：左に名前・盤の番号・結果・勝ち方・手数・URL、右に最後の盤面
+import type { Board } from '../core/boards';
 import type { State } from '../core/rules';
 import { pageUrl } from '../data';
 import { getLocale, t } from '../i18n';
@@ -29,7 +29,7 @@ function wrap(g: CanvasRenderingContext2D, text: string, x: number, y: number, w
   return y;
 }
 
-export async function resultImage(st: State, day: Daily, heading: string, sub: string): Promise<Blob> {
+export async function resultImage(st: State, played: Board, heading: string, sub: string): Promise<Blob> {
   const board = await loadSvg(boardSvg(st.board, st.tiles, st.n, st.seatSide, st.log.at(-1)?.[1], 552));
   const c = document.createElement('canvas');
   c.width = 1200;
@@ -48,7 +48,7 @@ export async function resultImage(st: State, day: Daily, heading: string, sub: s
   g.fillText(t('title'), 62, 100);
   g.fillStyle = '#6f604c';
   g.font = body(28);
-  g.fillText(`${t('todayBoard', { date: day.date, no: day.no })} ${st.n}×${st.n}`, 62, 150);
+  g.fillText(`${t('boardNo', { no: played.no })} ${st.n}×${st.n}`, 62, 150);
   g.fillStyle = '#2e2418';
   g.font = head(64);
   let y = wrap(g, heading, 62, 256, 530, 76);

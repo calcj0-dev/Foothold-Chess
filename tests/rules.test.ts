@@ -1,7 +1,7 @@
 // ルールのテスト。姉妹作のテストケース（IDEA-078）を「マスの絵で動く」形に読みかえ、引き継ぎ文書 6章で必須とされたものを入れた
 import { describe, expect, it } from 'vitest';
 import { cpuMove, material } from '../src/core/cpu';
-import { boardPool } from '../src/core/daily';
+import { boardPool } from '../src/core/boards';
 import { mulberry32 } from '../src/core/rng';
 import { canCaptureKing, initialBoard, KINDS, legal, maxPly, move, newGame, SIZES, squareAt, squareOf, stateFrom, targets, threatKinds, type Cell, type Kind, type Side, type Size, type State } from '../src/core/rules';
 

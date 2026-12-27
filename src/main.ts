@@ -2,7 +2,7 @@
 import './style.css';
 import { initAnalytics } from './analytics';
 import { isSoundOn, setSound, unlockAudio } from './audio';
-import { dailyBoard } from './core/daily';
+import { randomBoard, type Board } from './core/boards';
 import type { Side, Size } from './core/rules';
 import { dataErrors, seo } from './data';
 import { getLocale, initLocale, t } from './i18n';
@@ -11,6 +11,7 @@ import { esc } from './ui/about';
 import { confirmDialog } from './ui/dialogs';
 import { startGame, type GameHandle } from './ui/game';
 import { renderTitle } from './ui/title';
+import { lastBoard, rememberBoard } from './storage';
 import { APP_VERSION, formatVersion } from './version';
 
 const app = document.getElementById('app')!;
@@ -51,13 +52,18 @@ function boot(): void {
     game?.stop();
     game = null;
     document.body.classList.remove('playing');
-    renderTitle(screen, (mode, n) => play(mode, n, null));
+    renderTitle(screen, (mode, n, board) => play(mode, n, board, null));
     scrollTo(0, 0);
   };
-  const play = (mode: Mode, n: Size, seatSide: Side | null) => {
+  const play = (mode: Mode, n: Size, board: Board, seatSide: Side | null) => {
     game?.stop();
+    rememberBoard(n, board.no);
     document.body.classList.add('playing');
-    game = startGame(screen, mode, dailyBoard(n), seatSide, { again: (next) => play(mode, n, next), title });
+    game = startGame(screen, mode, board, seatSide, {
+      again: (next) => play(mode, n, board, next),
+      another: () => play(mode, n, randomBoard(n, lastBoard(n)), null),
+      title,
+    });
     scrollTo(0, 0);
   };
   title();

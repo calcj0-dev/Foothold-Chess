@@ -12,7 +12,6 @@ describe('data', () => {
   it('こわれた data を見つける', () => {
     expect(validateData({ ...config, tiles: config.tiles.slice(1) }, messages, seo)).toEqual(['config.tiles が4つの絵でない']);
     expect(validateData({ ...config, boards: { ...config.boards, 5: { ...config.boards[5], layout: ['c1', 'c1', 'd1', 'a2', 'e2'] } } }, messages, seo)).toEqual(['config.boards.5 の並びがおかしい']);
-    expect(validateData({ ...config, daily: { epoch: '' } }, messages, seo)).toEqual(['config.daily.epoch がおかしい']);
     expect(validateData(config, messages, seo, { 5: [Array<number>(25).fill(0)], 7: [] })).toEqual(['boards5.json の盤がおかしい', 'boards7.json の盤がおかしい']);
     expect(validateData(config, { ja: messages.ja, en: { ...messages.en, start: '' } }, seo)).toContain('i18n.en.start が空');
     const { start: _, ...rest } = messages.en;
@@ -26,8 +25,8 @@ describe('data', () => {
 });
 
 describe('シェアの文（D10）', () => {
-  const H5 = '足もと将棋 今日の盤 12/26・5×5：';
-  const H7 = '足もと将棋 今日の盤 12/26・7×7：';
+  const H5 = '足もと将棋 盤 No.123・5×5：';
+  const H7 = '足もと将棋 盤 No.123・7×7：';
   it.each([
     ['strong', end(1, 'king'), `${H5}「つよい」CPU に18手で勝った！ 決め手は桂馬のマスから王取り（後手） #足もと将棋`],
     ['easy', end(0, 'reach', { seatSide: 0 }), `${H5}「やさしい」CPU に18手で勝った！ 王が奥の段まで逃げきった（先手） #足もと将棋`],
@@ -40,8 +39,8 @@ describe('シェアの文（D10）', () => {
     ['two', end(1, 'king', { n: 7 }), `${H7}2人対戦、18手で後手の勝ち（桂馬のマスから王取り） #足もと将棋`],
     ['two', end(null, 'repeat'), `${H5}2人対戦、18手、同じ形が3回で引き分け #足もと将棋`],
     ['two', end(null, 'maxply', { ply: 200 }), `${H5}2人対戦、200手まで戦って引き分け #足もと将棋`],
-  ] as const)('%s', (mode, st, want) => expect(shareText(st, mode, '12/26', 'ja')).toBe(want));
-  it('英語はハッシュタグなし', () => expect(shareText(end(1, 'king'), 'strong', '12/26', 'en')).toBe("Foothold Chess, today's board 12/26 5×5: beat the Strong CPU in 18 moves – king taken from a Knight square (Second)"));
+  ] as const)('%s', (mode, st, want) => expect(shareText(st, mode, 123, 'ja')).toBe(want));
+  it('英語はハッシュタグなし', () => expect(shareText(end(1, 'king'), 'strong', 123, 'en')).toBe("Foothold Chess, board No.123 5×5: beat the Strong CPU in 18 moves – king taken from a Knight square (Second)"));
   it('終わり方の一言：勝った側と負けた側で変わり、終わり方ごとに違う', () => {
     initLocale('ja');
     expect(endText({ reason: 'maxply', ply: 300 })).toBe('300手まで進んで引き分け');

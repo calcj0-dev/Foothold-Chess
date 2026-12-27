@@ -1,5 +1,5 @@
 {
-  "note": "版は package.json だけに書く。boards の並びは先手（最初が王）。後手は点対称。maxPly は仮（K）。daily.epoch は「今日の盤 No.1」の日（日本時間）",
+  "note": "版は package.json だけに書く。boards の並びは先手（最初が王）。後手は点対称。maxPly は仮（K）",
   "boards": {
     "5": { "layout": ["c1", "b1", "d1", "a2", "e2"], "maxPly": 200, "kingWeight": 0 },
     "7": { "layout": ["d1", "b1", "c1", "e1", "f1", "a2", "g2"], "maxPly": 300, "kingWeight": 10 }
@@ -20,7 +20,6 @@
     "strong": { "maxDepth": 6, "timeLimitMs": 1500 }
   },
   "cpuDelayMs": 400,
-  "daily": { "epoch": "2026-12-26" },
   "share": { "hashtag": { "ja": "#足もと将棋", "en": "" } },
   "portal": "https://app-lab-rust.vercel.app/?utm_source=foothold-chess&utm_medium=referral&utm_campaign={title|result}"
 }

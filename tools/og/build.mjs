@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { boardPool } from '../../src/core/daily.ts';
+import { boardPool } from '../../src/core/boards.ts';
 import { squareOf } from '../../src/core/rules.ts';
 import { boardSvg, pieceBody, tileSvg } from '../../src/ui/art.ts';
 import { launch } from '../browser.mjs';

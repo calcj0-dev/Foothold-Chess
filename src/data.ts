@@ -1,6 +1,6 @@
 // data（config・i18n・seo・盤）。ビルドに組み込み、起動のときに中身を確かめる。
 // おかしければ main.ts が「データの読み込みに失敗しました」と出して止める
-import { boardPool } from './core/daily';
+import { boardPool } from './core/boards';
 import { validTiles } from './core/rules';
 import configJson from './data/config.json';
 import enJson from './data/i18n/en.json';
@@ -29,7 +29,7 @@ export function validateData(c: Config, msgs: Record<Locale, Record<string, unkn
     // 先手の並びは手前の2段だけ（後手と重ならない）
     if (b?.layout?.length !== pieces || new Set(b.layout).size !== pieces || !b.layout.every((q) => new RegExp(`^[a-${'abcdefg'[n - 1]}][12]$`).test(q))) e.push(`config.boards.${n} の並びがおかしい`);
     if (!isNum(b?.maxPly, 1, 1000) || !isNum(b?.kingWeight, 0, 100)) e.push(`config.boards.${n} の数字がおかしい`);
-    // 今日の盤：1枚以上、どれも絵のきまり（P9）どおり
+    // 盤：1枚以上、どれも絵のきまり（P9）どおり
     if (!pool[n]?.length || !pool[n].every((t) => t.length === n * n && validTiles(t))) e.push(`boards${n}.json の盤がおかしい`);
   }
   if (c.tiles?.length !== 4 || c.tiles.some((m, i) => m.id !== i || !isColor(m.color) || !isColor(m.bg) || !LOCALES.every((l) => isStr(m.name?.[l]) && isStr(m.desc?.[l])))) e.push('config.tiles が4つの絵でない');
@@ -37,7 +37,6 @@ export function validateData(c: Config, msgs: Record<Locale, Record<string, unkn
   const { easy, normal, strong } = c.cpu ?? {};
   if (!isNum(easy?.depth, 1, 6) || !isNum(easy?.randomRate, 0, 1) || !isNum(normal?.depth, 1, 6) || !isNum(strong?.maxDepth, 1, 12) || !isNum(strong?.timeLimitMs, 100, 10000)) e.push('config.cpu の数字がおかしい');
   if (!isNum(c.cpuDelayMs, 0, 5000)) e.push('config.cpuDelayMs がおかしい');
-  if (!/^\d{4}-\d\d-\d\d$/.test(c.daily?.epoch) || Number.isNaN(Date.parse(c.daily.epoch))) e.push('config.daily.epoch がおかしい');
   if (!isStr(c.portal) || !c.portal.includes('{title|result}')) e.push('config.portal がおかしい');
   for (const [a, b] of [['ja', 'en'], ['en', 'ja']] as const)
     for (const [k, v] of Object.entries(msgs[a])) {

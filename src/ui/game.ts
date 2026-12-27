@@ -1,6 +1,6 @@
 // 対局。ルールの状態（State）と画面の状態を分ける。駒を選ぶと、行けるマスが光り（D3）、盤の下に動き方が出る（D4）
 import { sfx } from '../audio';
-import type { Daily } from '../core/daily';
+import type { Board } from '../core/boards';
 import { kingOf, legal, move, newGame, other, sideOf, squareAt, squareName, threatKinds, type Move, type Side } from '../core/rules';
 import { config } from '../data';
 import { getLocale, kindDesc, kindName, kindNames, sideName, t } from '../i18n';
@@ -17,8 +17,8 @@ const INTRO = 1000;
 const RESULT_DELAY = 1600;
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
-export function startGame(root: HTMLElement, mode: Mode, day: Daily, seatSide: Side | null, on: { again: (seatSide: Side) => void; title: () => void }): GameHandle {
-  const st = newGame((Date.now() % 2147483647) || 7, day.tiles, seatSide);
+export function startGame(root: HTMLElement, mode: Mode, board: Board, seatSide: Side | null, on: { again: (seatSide: Side) => void; another: () => void; title: () => void }): GameHandle {
+  const st = newGame((Date.now() % 2147483647) || 7, board.tiles, seatSide);
   const n = st.n;
   let alive = true; // この対局が続いているか。やめた対局の予約はここで止まる
   let ready = false; // 「先手は…」を見せ終わったか
@@ -40,11 +40,11 @@ export function startGame(root: HTMLElement, mode: Mode, day: Daily, seatSide: S
   };
   root.innerHTML =
     `<main class="screen game g${n}${mode === 'two' ? ' two' : ''}">${bar(1)}` +
-    `<div class="daytag">${esc(`${t('todayBoard', { date: day.date, no: day.no })} ${n}×${n}`)}</div>` +
+    `<div class="daytag">${esc(`${t('boardNo', { no: board.no })} ${n}×${n}`)}</div>` +
     `<div class="board b${n}" role="group" aria-label="${esc(t('boardLabel'))}">${Array.from({ length: n * n }, (_, i) => cell(i)).join('')}</div>` +
     `<div class="how" aria-live="polite"></div>` +
     `<div class="banner" aria-live="polite">${esc(t('firstIs', { name: nameOf(0) }))}</div>${bar(0)}` +
-    `<div class="after" hidden><button class="btn" id="again">${esc(t('again'))}</button><button class="btn plain" id="to-title">${esc(t('toTitle'))}</button></div>` +
+    `<div class="after" hidden><button class="btn" id="again">${esc(t('again'))}</button><button class="btn plain" id="another">${esc(t('another'))}</button><button class="btn plain" id="to-title">${esc(t('toTitle'))}</button></div>` +
     `<div class="links"><button class="pill" id="g-rules">${esc(t('rules'))}</button><button class="pill" id="quit">${esc(t('quit'))}</button><span class="think" hidden></span></div></main>`;
   const $ = <T extends HTMLElement = HTMLElement>(s: string): T => root.querySelector<T>(s)!;
   const cells = [...root.querySelectorAll<HTMLButtonElement>('.cell')];
@@ -133,10 +133,11 @@ export function startGame(root: HTMLElement, mode: Mode, day: Daily, seatSide: S
     const heading = w === null ? t('draw') : mode === 'two' ? t('sideWins', { side: sideName(w), name: nameOf(w) }) : t(lost ? 'youLose' : 'youWin');
     resultOpen = true;
     render();
-    const act = await showResult(st, mode, day, heading);
+    const act = await showResult(st, mode, board, heading);
     resultOpen = false;
     if (!alive) return;
     if (act === 'again') again();
+    else if (act === 'another') another();
     else if (act === 'title') leave();
     else render();
   }
@@ -144,6 +145,11 @@ export function startGame(root: HTMLElement, mode: Mode, day: Daily, seatSide: S
     alive = false;
     sfx.tap();
     on.again(other(st.seatSide)); // 先手・後手を交代（D9）
+  };
+  const another = () => {
+    alive = false;
+    sfx.tap();
+    on.another(); // 別の盤で、先手・後手も決め直す
   };
   const leave = () => {
     alive = false;
@@ -165,6 +171,7 @@ export function startGame(root: HTMLElement, mode: Mode, day: Daily, seatSide: S
     render();
   });
   $('#again').addEventListener('click', again);
+  $('#another').addEventListener('click', another);
   $('#to-title').addEventListener('click', leave);
   $('#quit').addEventListener('click', leave);
   $('#g-rules').addEventListener('click', rulesDialog);

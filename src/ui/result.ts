@@ -1,5 +1,5 @@
 // 結果：勝ち負け・勝ち方と手数・シェア・もう一度
-import type { Daily } from '../core/daily';
+import type { Board } from '../core/boards';
 import type { State } from '../core/rules';
 import { pageUrl, portalUrl } from '../data';
 import { getLocale, t } from '../i18n';
@@ -8,15 +8,15 @@ import { canShareImage, endText, shareText, shareWithImage, xIntentUrl, type Mod
 import { esc } from './about';
 import { button, openDialog } from './dialogs';
 
-export type ResultAction = 'again' | 'board' | 'title';
+export type ResultAction = 'again' | 'another' | 'board' | 'title';
 
-export async function showResult(st: State, mode: Mode, day: Daily, heading: string): Promise<ResultAction> {
+export async function showResult(st: State, mode: Mode, board: Board, heading: string): Promise<ResultAction> {
   const sub = endText(st, mode !== 'two' && st.winner !== st.seatSide);
   const html =
     `<h2>${esc(heading)}</h2><p class="sub">${esc(`${sub} ${t('plies', { n: st.ply })}`)}</p><img class="res-img" width="1200" height="630" alt="${esc(t('imageAlt'))}">` +
-    `<textarea aria-label="${esc(t('shareText'))}">${esc(shareText(st, mode, day.date))}</textarea>` +
+    `<textarea aria-label="${esc(t('shareText'))}">${esc(shareText(st, mode, board.no))}</textarea>` +
     `<div class="row share"><button class="btn gold" id="r-share" hidden>${esc(t('shareImage'))}</button><a class="btn black" id="r-x" target="_blank" rel="noopener">${esc(t('post'))}</a><button class="btn plain" id="r-copy">${esc(t('copy'))}</button></div>` +
-    `<div class="row">${button('again', t('again'), 'wide')}${button('board', t('seeBoard'), 'plain')}${button('title', t('toTitle'), 'plain')}</div>` +
+    `<div class="row">${button('again', t('again'), 'wide')}${button('another', t('another'), 'wide plain')}${button('board', t('seeBoard'), 'plain')}${button('title', t('toTitle'), 'plain')}</div>` +
     `<p class="portal"><a href="${esc(portalUrl('result'))}">${esc(t('portal'))}</a></p>`;
   const v = await openDialog(html, 'result', (d) => {
     const area = d.querySelector('textarea')!;
@@ -36,7 +36,7 @@ export async function showResult(st: State, mode: Mode, day: Daily, heading: str
         area.select(); // コピーできない環境では、文を選んだ状態にする
       }
     });
-    resultImage(st, day, heading, sub).then(
+    resultImage(st, board, heading, sub).then(
       (blob) => {
         const url = URL.createObjectURL(blob);
         img.src = url;
@@ -48,5 +48,5 @@ export async function showResult(st: State, mode: Mode, day: Daily, heading: str
       () => img.remove(),
     );
   });
-  return v === 'again' || v === 'title' ? v : 'board';
+  return v === 'again' || v === 'another' || v === 'title' ? v : 'board';
 }

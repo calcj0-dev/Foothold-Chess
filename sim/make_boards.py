@@ -3,7 +3,7 @@
   ./ashimoto gen 5 400 9 0 60 5 84 > boards5.jsonl
   ./ashimoto gen 7 370 9 10 40 5 84 > boards7.jsonl
   python3 make_boards.py boards5.jsonl boards7.jsonl
-今日の盤は、config.json の daily.epoch からの日数を枚数で割った余りの番号の盤（D7。src/core/daily.ts）"""
+遊ぶ盤は、この中から1局ごとにランダムに選ぶ（src/core/boards.ts）。画面の「盤 No.」は並び順の番号なので、足すときは後ろに足す"""
 import json, os, sys
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
 from rules import valid_tiles

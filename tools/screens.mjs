@@ -71,18 +71,19 @@ async function runner(port) {
         check(await page.eval(`document.querySelector('[data-set="${c.mode}"]').getAttribute('aria-pressed') === 'true' && document.querySelector('[data-set="${c.n}"]').getAttribute('aria-pressed') === 'true'`), '設定を覚えていない');
         check(await page.eval('document.documentElement.scrollWidth <= innerWidth'), 'タイトルが横にはみ出す');
         check((await page.eval(`document.querySelector('.ver').textContent`)) === `v${version}`, '版');
-        const day = await page.eval(`document.querySelector('.daytag').textContent`);
-        check(/No\.\d+/.test(day), '今日の盤の日付が無い');
+        const shown = await page.eval(`document.querySelector('.daytag').textContent`);
+        check(/No\.\d+/.test(shown), '盤の番号が無い');
         await shot('title');
         // 始めてすぐやめて始め直す：前の対局の予約が動かない。
         // 前の対局の予約は約40ミリ秒後、新しい対局の最初の動きは約170ミリ秒後なので、その間に画面が変わらないことを見る（1回でまとめて行い、混んでいても順番が変わらない）
-        const [first, stray] = await page.eval(`(async () => {
-          document.getElementById('start').click(); await __sleep(125); document.getElementById('quit').click(); document.getElementById('start').click();
+        const [first, stray, day] = await page.eval(`(async () => {
+          document.getElementById('start').click(); await __sleep(125); document.getElementById('quit').click(); const day = document.querySelector('.daytag').textContent; document.getElementById('start').click();
           const first = document.querySelector('.banner').textContent; let stray = 0;
           const o = new MutationObserver((ms) => (stray += ms.length)); o.observe(document.getElementById('screen'), { subtree: true, childList: true, attributes: true, characterData: true });
-          await __sleep(100); o.disconnect(); return [first, stray]; })()`);
+          await __sleep(100); o.disconnect(); return [first, stray, day]; })()`);
         check(stray === 0, '前の対局の予約が動いた');
-        check((await page.eval(`document.querySelector('.game .daytag').textContent`)) === day, '対局とタイトルで今日の盤がちがう');
+        check(day !== shown, 'やめてタイトルに戻っても盤が同じ');
+        check((await page.eval(`document.querySelector('.game .daytag').textContent`)) === day, '対局とタイトルで盤がちがう');
         const mid = await page.eval(PLAY(2));
         await page.eval('__sleep(400)');
         await shot('mid');
@@ -119,6 +120,10 @@ async function runner(port) {
         await page.eval(`document.getElementById('again').click(); true`);
         const second = await page.eval(`document.querySelector('.banner').textContent`);
         check(first !== second, `先手が交代しない（${first}）`);
+        check((await page.eval(`document.querySelector('.game .daytag').textContent`)) === day, 'もう一度で盤が変わった');
+        const tiles = `[...document.querySelectorAll('.game .cell > svg')].map((x) => x.outerHTML).join('')`;
+        const [t1, no2, t2] = await page.eval(`(() => { const a = ${tiles}; document.getElementById('another').click(); return [a, document.querySelector('.game .daytag').textContent, ${tiles}]; })()`);
+        check(t1 && t1 !== t2 && no2 !== day, '別の盤で遊ぶを押しても盤が変わらない');
         await page.eval(`document.getElementById('quit').click(); true`);
         check(await page.eval(`!!document.querySelector('.title-screen')`), 'タイトルへ戻れない');
       } catch (e) {

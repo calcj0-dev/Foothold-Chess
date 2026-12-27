@@ -1,7 +1,7 @@
 // 「つよい」の1手は 1.5 秒で区切る（D5）
 import { expect, it } from 'vitest';
 import { cpuMove } from '../../src/core/cpu';
-import { boardPool } from '../../src/core/daily';
+import { boardPool } from '../../src/core/boards';
 import { move, newGame } from '../../src/core/rules';
 
 it.each([5, 7] as const)('%s×%s：つよいの1手が 1.5 秒ほどで終わる', { timeout: 30000 }, (n) => {

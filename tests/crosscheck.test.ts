@@ -1,7 +1,7 @@
 // 照合：sim/make_fixtures.py と同じ 230局を回し、sim/rules.py の答えと比べる
 import { describe, expect, it } from 'vitest';
 import { playCpuGame, type Level } from '../src/core/cpu';
-import { boardPool } from '../src/core/daily';
+import { boardPool } from '../src/core/boards';
 import type { Size } from '../src/core/rules';
 import cases from './fixtures/crosscheck-230.json';
 

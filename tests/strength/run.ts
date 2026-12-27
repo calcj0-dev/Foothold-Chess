@@ -1,7 +1,7 @@
 // 自動対戦：sim/strength.js（参照実装の JS 版）と同じ種・順番・盤で、同じ数字になるか
 import { expect, it } from 'vitest';
 import { playCpuGame, type Level } from '../../src/core/cpu';
-import { boardPool } from '../../src/core/daily';
+import { boardPool } from '../../src/core/boards';
 import type { Side, Size } from '../../src/core/rules';
 
 export function battle(a: Level, b: Level, n: Size, games: number): [a: number, b: number, draw: number] {

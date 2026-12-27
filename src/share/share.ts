@@ -1,4 +1,4 @@
-// シェアの文（D10）：「足もと将棋 今日の盤 12/26・5×5：」＋結果。盤の絵の並びは文に載せない
+// シェアの文（D10）：「足もと将棋 盤 No.123・5×5：」＋結果。盤の絵の並びは文に載せない
 import type { Level } from '../core/cpu';
 import type { State } from '../core/rules';
 import { config, pageUrl, type Locale } from '../data';
@@ -7,8 +7,8 @@ import { getLocale, kindName, sideName, t, type MsgKey } from '../i18n';
 export type Mode = Level | 'two';
 export type Outcome = Pick<State, 'winner' | 'reason' | 'ply' | 'n' | 'seatSide' | 'log'>;
 
-/** date：遊んだ盤の日付（12/26） */
-export function shareText(st: Outcome, mode: Mode, date: string, loc: Locale = getLocale()): string {
+/** no：遊んだ盤の番号 */
+export function shareText(st: Outcome, mode: Mode, no: number, loc: Locale = getLocale()): string {
   const by = st.reason === 'reach' ? 'Reach' : st.reason === 'nomove' ? 'NoMove' : 'King';
   const two = mode === 'two';
   const key: MsgKey =
@@ -17,7 +17,7 @@ export function shareText(st: Outcome, mode: Mode, date: string, loc: Locale = g
     : st.winner === st.seatSide ? `shareWin${by}` : `shareLose${by}`;
   const side = two ? (st.winner ?? 0) : st.seatSide;
   const last = st.log.at(-1);
-  const head = t('shareHead', { date, size: `${st.n}×${st.n}` }, loc);
+  const head = t('shareHead', { no, size: `${st.n}×${st.n}` }, loc);
   const text = t(key, { lv: t(mode, {}, loc), n: st.ply, move: last ? kindName(last[2], loc) : '', side: sideName(side, loc) }, loc);
   return [head + text, config.share.hashtag[loc]].filter(Boolean).join(' ');
 }
